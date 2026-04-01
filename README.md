@@ -1,70 +1,178 @@
-# Getting Started with Create React App
+# Financial Activity Dashboard
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A frontend-only financial dashboard built with React and CSS for tracking summary information, transactions, spending patterns, and simple insights.
 
-## Available Scripts
+## Overview
 
-In the project directory, you can run:
+This project was created as an evaluation assignment to demonstrate:
 
-### `npm start`
+- UI design decisions
+- responsive layout
+- transaction management
+- basic role-based UI behavior
+- clean state handling
+- component-based code structure
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+The dashboard is designed to help users:
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- view an overall financial summary
+- explore transactions
+- understand basic spending behavior
 
-### `npm test`
+## Features
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Dashboard Overview
 
-### `npm run build`
+- Summary cards for `Total Balance`, `Income`, and `Expenses`
+- Time-based balance trend chart
+- Categorical spending breakdown chart
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Transactions Section
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- Transaction list with:
+  - date
+  - category
+  - type
+  - amount
+- Search by category or type
+- Filter by type
+- Filter by category
+- Sort by newest, oldest, highest, or lowest
+- Group by category or type
+- Export visible transactions as CSV or JSON
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Basic Role-Based UI
 
-### `npm run eject`
+- `Viewer` can view data only
+- `Admin` can add and edit transactions
+- Role switching is demonstrated on the frontend
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### Insights Section
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+- Highest spending category
+- Monthly comparison
+- Income vs expense observation
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Additional Enhancements
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+- Dark mode toggle
+- Local storage persistence
+- Mock API loading simulation
+- Empty states for missing data
+- Responsive layout for different screen sizes
 
-## Learn More
+## Tech Stack
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+- React
+- Create React App
+- Plain CSS
+- React Context + `useReducer`
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## State Management
 
-### Code Splitting
+State is managed centrally using `Context` and `useReducer`.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Handled state includes:
 
-### Analyzing the Bundle Size
+- transactions
+- selected role
+- selected theme
+- filters
+- grouped/visible transactions
+- loading state
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+This keeps the UI predictable and avoids scattered local state across multiple sections.
 
-### Making a Progressive Web App
+## Project Structure
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+```text
+src/
+  components/
+    BalanceTrendChart.jsx
+    EmptyPanel.jsx
+    HeroSection.jsx
+    InsightsSection.jsx
+    LoadingPanel.jsx
+    SpendingBreakdownChart.jsx
+    SummaryCard.jsx
+    TransactionsSection.jsx
+  data/
+    dashboard-data.js
+  App.jsx
+  dashboard-context.jsx
+  index.jsx
+  mock-api.js
+  styles.css
 
-### Advanced Configuration
+public/
+  index.html
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+package.json
+README.md
+```
 
-### Deployment
+## Setup
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+Install dependencies:
 
-### `npm run build` fails to minify
+```bash
+npm install
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Run the project:
+
+```bash
+npm start
+```
+
+Create a production build:
+
+```bash
+npm run build
+```
+
+## Approach
+
+The goal was to keep the interface simple, clear, and easy to explain.
+
+Key decisions:
+
+- Used a clean card-based layout for readability
+- Kept the top section focused on summary information
+- Used plain CSS with mostly flex and grid for layout
+- Simulated RBAC only in the frontend, since backend logic was not required
+- Centralized shared state instead of adding external state libraries
+- Split the code into reusable components to improve maintainability
+
+## Assumptions
+
+- Data is mock data for demonstration only
+- This is a frontend-only implementation
+- Role permissions are simulated in the UI
+- Export uses the currently visible filtered transactions
+
+## Edge Cases Handled
+
+- No trend data
+- No category data
+- No matching transactions after filtering
+- Not enough data for insights
+- Loading state before mock data is available
+- Persistent restore from local storage
+
+## Evaluation Alignment
+
+This project was built to match the evaluation criteria:
+
+- `Design and Creativity`: clean visual hierarchy and readable layout
+- `Responsiveness`: adaptive layout across smaller and larger screens
+- `Functionality`: dashboard, transactions, insights, filters, RBAC demo
+- `User Experience`: clear controls, empty states, loading feedback
+- `Technical Quality`: modular files, reusable components, centralized state
+- `State Management Approach`: Context + reducer with derived UI data
+- `Documentation`: setup, structure, features, and approach documented here
+- `Attention to Detail`: dark mode, exports, persistence, and empty states
+
+## Final Note
+
+This project is intentionally practical rather than overengineered. The focus is on showing a clear problem-solving approach and turning a product brief into a working, polished interface.
