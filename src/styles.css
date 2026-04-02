@@ -11,7 +11,7 @@
   --blue: #2f6fed;
   --green: #15a37d;
   --red: #ef4444;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-family: "system-ui", Tahoma, Geneva, Verdana, sans-serif;
   color: var(--text);
   background: var(--bg-start);
   line-height: 1.5;
